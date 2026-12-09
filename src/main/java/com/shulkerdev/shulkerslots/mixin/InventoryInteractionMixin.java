@@ -2,6 +2,7 @@
 package com.shulkerdev.shulkerslots.mixin;
 
 import com.shulkerdev.shulkerslots.LoadoutManager;
+import com.shulkerdev.shulkerslots.ShulkerInsertionHandler;
 import com.shulkerdev.shulkerslots.ShulkerSlot;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -68,17 +69,32 @@ public abstract class InventoryInteractionMixin {
             return;
         }
 
-        // Active Shulker Boxes cannot be moved or replaced.
+        // Active Shulker Boxes cannot be moved or modified.
         if (shulkerSlot.isActive(player)) {
             ci.cancel();
             return;
         }
 
-        // Prevent cursor-based modification of equipped boxes.
+        // Optional Easy Shulker Boxes compatibility.
+        // Handle insertion ourselves to preserve attachment storage.
         if (input == ContainerInput.PICKUP
                 && button == 1
                 && !menu.getCarried().isEmpty()
                 && !slot.getItem().isEmpty()) {
+
+            if (ShulkerInsertionHandler.isEnabled()
+                    && player instanceof ServerPlayer serverPlayer
+                    && serverPlayer.containerMenu == menu) {
+
+                ShulkerInsertionHandler.insert(
+                        serverPlayer,
+                        menu,
+                        shulkerSlot.getShulkerIndex()
+                );
+            }
+
+            // Always cancel the original interaction, even if
+            // insertion fails or the compatibility mod is absent.
             ci.cancel();
             return;
         }
@@ -102,8 +118,7 @@ public abstract class InventoryInteractionMixin {
             ItemStack carried,
             CallbackInfoReturnable<Boolean> cir
     ) {
-        // Dedicated slots use attachment-backed defensive copies.
-        // External item-click overrides must not modify those copies.
+        // External overrides must not modify defensive copies.
         if (slot instanceof ShulkerSlot) {
             cir.setReturnValue(false);
         }
