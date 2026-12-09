@@ -1,0 +1,33 @@
+
+{
+  "schemaVersion": 1,
+  "id": "shulkerslots",
+  "version": "${version}",
+  "name": "Shulker Slots",
+  "description": "Expand your inventory with nine dedicated Shulker Box slots and seamlessly switch between portable inventory loadouts without leaving your inventory screen.",
+  "authors": [
+    "Shulker Dev"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Shulker-Dev/shulker-slots",
+    "sources": "https://github.com/Shulker-Dev/shulker-slots",
+    "issues": "https://github.com/Shulker-Dev/shulker-slots/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/shulkerslots/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.shulkerdev.shulkerslots.ShulkerSlots"
+    ]
+  },
+  "mixins": [
+    "shulkerslots.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.168.0"
+  }
+}

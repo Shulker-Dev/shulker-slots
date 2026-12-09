@@ -1,0 +1,48 @@
+
+# Gradle
+.gradle/
+build/
+out/
+
+# Minecraft development environments
+run/
+run-client2/
+runs/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+bin/
+
+# Java compiled files
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs and crash reports
+*.log
+logs/
+crash-reports/
+hs_err_pid*
+replay_pid*
+
+# Temporary inspection files
+*-inspect.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local environment and credentials
+.env
+.env.*
