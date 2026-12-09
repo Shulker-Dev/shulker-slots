@@ -253,6 +253,16 @@ Include your Minecraft version, Fabric version, mod version, reproduction steps,
 
 Community contributions and pull requests are welcome.
 
+## 💜 Support Development
+
+Shulker Slots is completely free and open source.
+
+If you enjoy the mod and want to support future development, consider buying me a coffee!
+
+[![Ko-fi](https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/horsenator)
+
+All support is entirely optional and greatly appreciated!
+
 ## License
 
 The Shulker Slots software is licensed under the MIT License.
