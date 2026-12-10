@@ -1,4 +1,3 @@
-
 package com.shulkerdev.shulkerslots;
 
 import net.fabricmc.loader.api.FabricLoader;
@@ -76,10 +75,6 @@ public final class ShulkerInsertionHandler {
                         ItemContainerContents.EMPTY
                 );
 
-        if (contents.size() > SHULKER_SIZE) {
-            return false;
-        }
-
         NonNullList<ItemStack> inventory =
                 NonNullList.withSize(
                         SHULKER_SIZE,
@@ -87,6 +82,17 @@ public final class ShulkerInsertionHandler {
                 );
 
         contents.copyInto(inventory);
+
+        int itemCount = 0;
+        for (ItemStack stack : inventory) {
+            if (!stack.isEmpty()) {
+                itemCount++;
+            }
+        }
+
+        if (itemCount > SHULKER_SIZE) {
+            return false;
+        }
 
         // Work exclusively with independent copies.
         for (int i = 0; i < SHULKER_SIZE; i++) {
@@ -121,7 +127,7 @@ public final class ShulkerInsertionHandler {
 
             int availableSpace =
                     existing.getMaxStackSize()
-                    - existing.getCount();
+- existing.getCount();
 
             if (availableSpace <= 0) {
                 continue;

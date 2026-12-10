@@ -1,3 +1,4 @@
+
 package com.shulkerdev.shulkerslots.mixin;
 
 import com.shulkerdev.shulkerslots.ShulkerBoxStorage;
@@ -31,12 +32,7 @@ public abstract class InventoryMenuMixin {
 
         for (int i = 0; i < ShulkerBoxStorage.SLOT_COUNT; i++) {
             menu.shulkerslots$addSlot(
-                    new ShulkerSlot(
-                            container,
-                            i,
-                            8 + i * 18,
-                            -21
-                    )
+                    new ShulkerSlot(container, i, 8 + i * 18, -21)
             );
         }
     }
@@ -46,13 +42,83 @@ public abstract class InventoryMenuMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void shulkerslots$preventQuickMove(
+    private void shulkerslots$quickMove(
             Player player,
             int slotIndex,
             CallbackInfoReturnable<ItemStack> cir
     ) {
-        if (slotIndex >= 46 && slotIndex < 55) {
-            cir.setReturnValue(ItemStack.EMPTY);
+        InventoryMenu menu = (InventoryMenu) (Object) this;
+
+        if (slotIndex < 0 || slotIndex >= menu.slots.size()) {
+            return;
         }
+
+        Slot sourceSlot = menu.getSlot(slotIndex);
+
+        if (!sourceSlot.hasItem()) {
+            cir.setReturnValue(ItemStack.EMPTY);
+            return;
+        }
+
+        InventoryMenuAccessor accessor =
+                (InventoryMenuAccessor) this;
+
+        ItemStack sourceStack = sourceSlot.getItem();
+        ItemStack originalStack = sourceStack.copy();
+
+        // Custom slot -> normal player inventory.
+        if (sourceSlot instanceof ShulkerSlot shulkerSlot) {
+
+            if (!shulkerSlot.mayPickup(player)) {
+                cir.setReturnValue(ItemStack.EMPTY);
+                return;
+            }
+
+            boolean moved = accessor.shulkerslots$moveItemStackTo(
+        sourceStack,
+        9,
+        46,
+        false
+);
+
+            if (!moved) {
+                cir.setReturnValue(ItemStack.EMPTY);
+                return;
+            }
+
+            if (sourceStack.isEmpty()) {
+                sourceSlot.set(ItemStack.EMPTY);
+            } else {
+                sourceSlot.setChanged();
+            }
+
+            cir.setReturnValue(originalStack);
+            return;
+        }
+
+        // Normal player inventory -> custom Shulker slots.
+        if (!sourceStack.is(net.minecraft.tags.ItemTags.SHULKER_BOXES)) {
+            return;
+        }
+
+        boolean moved = accessor.shulkerslots$moveItemStackTo(
+                sourceStack,
+                46,
+                menu.slots.size(),
+                false
+        );
+
+        if (!moved) {
+            cir.setReturnValue(ItemStack.EMPTY);
+            return;
+        }
+
+        if (sourceStack.isEmpty()) {
+            sourceSlot.set(ItemStack.EMPTY);
+        } else {
+            sourceSlot.setChanged();
+        }
+
+        cir.setReturnValue(originalStack);
     }
 }

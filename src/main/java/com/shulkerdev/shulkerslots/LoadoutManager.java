@@ -84,10 +84,6 @@ public final class LoadoutManager {
                             ItemContainerContents.EMPTY
                     );
 
-            if (contents.size() > MAIN_INVENTORY_SIZE) {
-                return false;
-            }
-
             NonNullList<ItemStack> extracted =
                     NonNullList.withSize(
                             MAIN_INVENTORY_SIZE,
@@ -95,6 +91,17 @@ public final class LoadoutManager {
                     );
 
             contents.copyInto(extracted);
+
+            int itemCount = 0;
+            for (ItemStack stack : extracted) {
+                if (!stack.isEmpty()) {
+                    itemCount++;
+                }
+            }
+
+            if (itemCount > MAIN_INVENTORY_SIZE) {
+                return false;
+            }
 
             incomingInventory = copyInventory(extracted);
         }
@@ -233,7 +240,7 @@ public final class LoadoutManager {
 
             int availableSpace =
                     existing.getMaxStackSize()
-                    - existing.getCount();
+- existing.getCount();
 
             if (availableSpace <= 0) {
                 continue;

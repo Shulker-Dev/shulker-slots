@@ -93,14 +93,14 @@ public abstract class InventoryInteractionMixin {
                 );
             }
 
-            // Always cancel the original interaction, even if
-            // insertion fails or the compatibility mod is absent.
             ci.cancel();
             return;
         }
 
-        // Restrict advanced interactions.
-        if (input != ContainerInput.PICKUP) {
+        // Allow normal pickup and shift-click.
+        // Block other advanced interactions.
+        if (input != ContainerInput.PICKUP
+                && input != ContainerInput.QUICK_MOVE) {
             ci.cancel();
         }
     }
@@ -118,7 +118,6 @@ public abstract class InventoryInteractionMixin {
             ItemStack carried,
             CallbackInfoReturnable<Boolean> cir
     ) {
-        // External overrides must not modify defensive copies.
         if (slot instanceof ShulkerSlot) {
             cir.setReturnValue(false);
         }
