@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="src/main/resources/assets/shulkerslots/icon.png" width="128" alt="Shulker Slots Logo">
@@ -8,9 +9,9 @@
 
 A lightweight Fabric mod that expands your inventory with nine dedicated Shulker Box slots and seamless inventory loadout switching.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.2%20%7C%2026.3-green)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-blue)
-![Version](https://img.shields.io/badge/Version-0.1.1--beta-purple)
+![Version](https://img.shields.io/badge/Version-0.1.1-purple)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Environment](https://img.shields.io/badge/Environment-Client%20%26%20Server-orange)
 
@@ -28,6 +29,23 @@ With up to 243 additional storage slots across nine equipped Shulker Boxes, play
 
 Designed to feel like a natural extension of Minecraft's inventory, Shulker Slots preserves vanilla gameplay while making inventory management faster and more convenient.
 
+## Supported Versions
+
+Shulker Slots maintains separate builds for Minecraft 26.2 and 26.3.
+
+| Minecraft | Mod Version | Fabric Loader | Fabric API |
+|---|---|---|---|
+| 26.2 | 0.1.1+26.2 | 0.20.1 | 0.161.1+26.2 |
+| 26.3 | 0.1.1-beta | 0.20.1 or newer | 0.168.0 or newer |
+
+**Important:** Download the build matching your Minecraft version. The 26.2 and 26.3 builds are not interchangeable.
+
+- [Minecraft 26.2 source](https://github.com/Shulker-Dev/shulker-slots/tree/26.2)
+- [Minecraft 26.3 source](https://github.com/Shulker-Dev/shulker-slots/tree/26.3)
+- [GitHub Releases](https://github.com/Shulker-Dev/shulker-slots/releases)
+
+Java 25 or newer is required.
+
 ## Features
 
 - Nine dedicated Shulker Box inventory slots.
@@ -42,7 +60,7 @@ Designed to feel like a natural extension of Minecraft's inventory, Shulker Slot
 - Vanilla-compatible death and KeepInventory handling.
 - Independent multiplayer inventories.
 - Optional direct item insertion with Easy Shulker Boxes.
-- Tested compatibility with Mouse Tweaks and Traveler's Backpack.
+- Tested compatibility with Mouse Tweaks and Traveler's Backpack on Minecraft 26.3.
 - No additional keybinds.
 - No new items, blocks, or crafting recipes.
 
@@ -100,7 +118,7 @@ Direct insertion:
 
 Right-clicking an equipped Shulker Box with an empty cursor continues to activate or deactivate its loadout normally.
 
-Easy Shulker Boxes is entirely optional. Shulker Slots retains its normal functionality without it.
+Easy Shulker Boxes is optional. Shulker Slots retains its normal functionality without it.
 
 For multiplayer direct insertion support, install Easy Shulker Boxes and its required dependencies on both the client and server.
 
@@ -116,6 +134,15 @@ The following remain unchanged:
 - Crafting grid
 
 Your original inventory is preserved while a Shulker loadout is active.
+
+### Shift-Click Support
+
+Shift-click behavior differs between the two Minecraft builds:
+
+- **Minecraft 26.2:** Shift-click transfers into and out of dedicated Shulker slots are supported.
+- **Minecraft 26.3:** Shift-click transfers involving dedicated Shulker slots are currently unsupported.
+
+Normal inventory shift-click behavior remains available.
 
 ## Nested Shulker Protection
 
@@ -154,7 +181,7 @@ When KeepInventory is enabled:
 ## Game Mode Support
 
 | Game Mode | Support |
-| --- | --- |
+|---|---|
 | Survival | Supported |
 | Hardcore | Supported by design; not independently tested |
 | Adventure | Supported |
@@ -167,18 +194,13 @@ Existing loadouts are preserved when transitioning between game modes during nor
 
 ### Requirements
 
-| Dependency | Version |
-| --- | --- |
-| Minecraft | 26.3 |
-| Fabric Loader | 0.20.1 or newer |
-| Fabric API | 0.168.0 or newer |
-| Java | 25 or newer |
+Install the dependencies matching your Minecraft version from the Supported Versions table above.
 
 ### Singleplayer
 
 1. Install Fabric Loader.
-2. Install the appropriate Fabric API version.
-3. Place Fabric API and Shulker Slots into your `mods` folder.
+2. Install the matching Fabric API version.
+3. Place Fabric API and the matching Shulker Slots JAR into your `mods` folder.
 4. Launch Minecraft using the Fabric profile.
 
 ### Multiplayer
@@ -194,24 +216,24 @@ Shulker Slots must be installed on both the client and server.
 
 Shulker Slots is designed around Minecraft's vanilla inventory system and aims to coexist with popular inventory and storage mods.
 
-### Tested Mods
+### Tested Mods — Minecraft 26.3
 
 | Mod | Tested Version | Compatibility |
-| --- | --- | --- |
+|---|---|---|
 | Easy Shulker Boxes | 26.3.4 | Tested with direct insertion integration |
 | Mouse Tweaks | Minecraft 26.3 compatible build | Tested |
 | Traveler's Backpack | 11.4.7 | Tested |
 | Traveler's Backpack Simple Upgrading | 1.0.1 | Tested |
 
-The following supporting libraries were included where required during compatibility testing:
+Supporting libraries included where required during compatibility testing:
 
 | Library | Tested Version |
-| --- | --- |
+|---|---|
 | Puzzles Lib | 26.3.19 |
 | Forge Config API Port | 26.3.1 |
 | Item Interactions | 26.3.5, bundled with Easy Shulker Boxes |
 
-None of these optional compatibility mods or supporting libraries are required to use Shulker Slots independently.
+These optional compatibility mods and libraries are not required to use Shulker Slots independently.
 
 ### Easy Shulker Boxes
 
@@ -249,9 +271,13 @@ Validated interactions include:
 - Death and KeepInventory behavior.
 - Combined interactions with Easy Shulker Boxes and Mouse Tweaks.
 
+**Compatibility testing note:** The detailed third-party compatibility results below apply to the Minecraft 26.3 development and regression testing. They should not be interpreted as completed compatibility certification for Minecraft 26.2.
+
 ## Compatibility and Testing
 
-Shulker Slots has been tested in:
+### Minecraft 26.3 Validation
+
+Shulker Slots 26.3 has been tested in:
 
 - Singleplayer worlds.
 - Local dedicated Fabric servers.
@@ -268,20 +294,20 @@ Shulker Slots has been tested in:
 - Inventory interaction and duplication attempts.
 - Individual and combined third-party mod configurations.
 
-### Initial Release Validation
+#### Initial Release Validation
 
 | Test Category | Results |
-| --- | --- |
+|---|---|
 | Nested Shulker protection | 53/53 passed |
 | Multiplayer development testing | 79/79 passed |
 | Standalone client acceptance | 23/23 passed |
 | Standalone authenticated server acceptance | 14/14 passed |
 | **Total** | **169 passing checks** |
 
-### Version 0.1.1-beta Compatibility Validation
+#### Version 0.1.1-beta Compatibility Validation
 
 | Test Category | Results |
-| --- | --- |
+|---|---|
 | Item loss prevention | 12/12 passed |
 | Easy Shulker Boxes direct insertion | 28/28 passed |
 | Standalone regression | 12/12 passed |
@@ -300,22 +326,39 @@ Testing included Fabric API 0.168.0 and 0.169.0.
 
 These results represent manual validation across development and regression test rounds. They do not guarantee compatibility with every possible mod configuration.
 
+### Minecraft 26.2 Backport Validation
+
+The 26.2 backport underwent manual gameplay regression testing.
+
+Validated behavior included:
+
+- Normal item pickup and placement.
+- Normal item removal.
+- Active Shulker slot protection.
+- Loadout switching.
+- Occupied-slot protection.
+- Persistence after relogging.
+- Death and respawn behavior.
+- Shift-click transfers into and out of dedicated Shulker slots.
+- Correct transfer behavior without routing items into the crafting grid.
+
+The 26.2 build completed a successful clean Gradle build.
+
+This validation is separate from the extensive 26.3 third-party compatibility testing above.
+
 ## Known Limitations
 
-Shulker Slots is currently in beta.
-
 - Creative and Spectator loadout interaction is unsupported.
-- Shift-clicking into or out of dedicated slots is unsupported.
 - Advanced Easy Shulker Boxes interactions are not implemented for dedicated slots.
 - Direct insertion into dedicated slots requires Easy Shulker Boxes.
 - Mouse Tweaks scroll-wheel insertion into dedicated slots is unsupported.
+- Minecraft 26.3 does not currently support shift-click transfers involving dedicated Shulker slots.
 - Compatibility with inventory-modifying mods outside the documented test configurations is unverified.
-- Simultaneous multi-player interactions with the combined third-party mod configuration have not been independently tested.
+- Simultaneous multiplayer interactions with the combined third-party mod configuration have not been independently tested.
 - Large-scale production multiplayer environments have not yet been tested.
 - Hardcore mode has not been independently tested.
-- Minecraft versions other than 26.3 are not officially supported.
 
-During standalone regression testing, a temporary visual anomaly was observed in which equipped Shulker Boxes appeared empty after loading. Their contents were confirmed to remain intact when the boxes were removed. Subsequent controlled persistence testing did not reproduce the issue.
+During standalone 26.3 regression testing, a temporary visual anomaly was observed in which equipped Shulker Boxes appeared empty after loading. Their contents were confirmed to remain intact when the boxes were removed. Subsequent controlled persistence testing did not reproduce the issue.
 
 Please report this behavior if encountered.
 
@@ -336,6 +379,18 @@ git clone https://github.com/Shulker-Dev/shulker-slots.git
 cd shulker-slots
 ```
 
+Select the desired Minecraft version branch:
+
+```sh
+git switch 26.2
+```
+
+or:
+
+```sh
+git switch 26.3
+```
+
 Build on Windows:
 
 ```cmd
@@ -354,7 +409,7 @@ The compiled JAR will be located in:
 build/libs/
 ```
 
-Java 25 is required for development.
+Java 25 or newer is required for development.
 
 ## Bug Reports and Contributions
 
@@ -368,7 +423,7 @@ Include your Minecraft version, Fabric version, mod version, reproduction steps,
 
 Community contributions and pull requests are welcome.
 
-## 💜 Support Development
+## 💰 Support Development
 
 Shulker Slots is completely free and open source.
 
